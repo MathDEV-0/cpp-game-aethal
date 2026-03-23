@@ -2,7 +2,7 @@
 #include <thread>
 #include <chrono>
 #include "prologue.h"
-#include "mainMenuScreen.h"
+#include "creationScreen.h"
 
 
 PrologueScreen::PrologueScreen(Game *game)
@@ -35,7 +35,7 @@ std::string text =
     for (char c : text) {
         if (c == '|') {
             std::cout << std::endl;
-            std::this_thread::sleep_for(std::chrono::milliseconds(800));
+            std::this_thread::sleep_for(std::chrono::milliseconds(200));
         } else {
             std::cout << c;
         }
@@ -50,6 +50,5 @@ void PrologueScreen::handleInput(){
     char option;
     std::cin>>option;
 
-    game->changeScreen(new MainMenuScreen(game));
-
+    game->changeScreen(new CreationScreen(game));
 } 

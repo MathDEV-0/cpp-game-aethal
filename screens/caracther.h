@@ -8,12 +8,13 @@ class Caracther{
         int luck;
     public:
         Caracther();
-        int getAbilty();
+        int getAbility();
         int getEnergy();
         int getLuck();
         void setAbility(int q);
         void setEnergy(int q);
         void setLuck(int q);
+        void printCaracther();
 };
 
 #endif

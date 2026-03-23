@@ -3,7 +3,9 @@
 #include "screen.h"
 
 class CreationScreen:public Screen{
-    void show() override;
-    void handleInput() override;
+    public: 
+        CreationScreen(Game* game);
+        void show() override;
+        void handleInput() override;
 };
 #endif
