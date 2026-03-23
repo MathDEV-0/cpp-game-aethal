@@ -9,3 +9,11 @@ void Game::run(){
 void Game::changeScreen(Screen *newScreen){
     this->currentScreen = newScreen;
 }
+
+Caracther* Game::getCaracther(){
+    return this->caracther;
+}
+
+void Game::setCaracther(Caracther* caracther){
+    this->caracther = caracther;
+}

@@ -2,6 +2,7 @@
 #include "creationScreen.h"
 #include "mainMenuScreen.h"
 #include "caracther.h"
+#include "inventoryScreen.h"
 
 CreationScreen::CreationScreen(Game *game)
     : Screen(game) //Chama constructor da classe base
@@ -16,38 +17,41 @@ void CreationScreen::handleInput(){
     int n = 12;
     int q_a, q_e, q_l;
 
-    Caracther c; // sem ponteiro, sem new
+    Caracther *c = new Caracther();
 
     // Habilidade
-    std::cout << "Digite quantos pontos quer atribuir em Habilidade: ";
+    std::cout << "Digite quantos pontos quer atribuir em Habilidade: "<<std::endl;;
     std::cin >> q_a;
-    if(q_a > n || c.getAbility() + q_a > 12){
+    if(q_a > n || c->getAbility() + q_a > 12){
         std::cout << "Você não pode atribuir essa quantidade de pontos a Habilidade." << std::endl;
     } else {
-        c.setAbility(c.getAbility() + q_a);
+        c->setAbility(c->getAbility() + q_a);
         n -= q_a;
     }
 
     // Energia
-    std::cout << "Digite quantos pontos quer atribuir em Energia: ";
+    std::cout << "Digite quantos pontos quer atribuir em Energia: "<<std::endl;
+    std::cout<<"Pontos restantes: "<<n<<std::endl;
     std::cin >> q_e;
-    if(q_e > n || c.getEnergy() + q_e > 24){
+    if(q_e > n || c->getEnergy() + q_e > 24){
         std::cout << "Você não pode atribuir essa quantidade de pontos a Energia." << std::endl;
     } else {
-        c.setEnergy(c.getEnergy() + q_e);
+        c->setEnergy(c->getEnergy() + q_e);
         n -= q_e;
     }
 
     // Sorte
-    std::cout << "Digite quantos pontos quer atribuir em Sorte: ";
+    std::cout << "Digite quantos pontos quer atribuir em Sorte: "<<std::endl;;
+    std::cout<<"Pontos restantes: "<<n<<std::endl;
     std::cin >> q_l;
-    if(q_l > n || c.getLuck() + q_l > 12){
+    if(q_l > n || c->getLuck() + q_l > 12){
         std::cout << "Você não pode atribuir essa quantidade de pontos a Sorte." << std::endl;
     } else {
-        c.setLuck(c.getLuck() + q_l);
+        c->setLuck(c->getLuck() + q_l);
         n -= q_l;
     }
 
-    c.printCaracther();
-    game->changeScreen(new MainMenuScreen(game));
+    c->printCaracther();
+    game->setCaracther(c);
+    game->changeScreen(new InventoryScreen(game));
 }

@@ -1,5 +1,6 @@
 #ifndef CARACTHER_H
 #define CARACTHER_H
+#include "inventory.h"
 
 class Caracther{
     private:
@@ -8,6 +9,7 @@ class Caracther{
         int luck;
     public:
         Caracther();
+        Inventory inventory;
         int getAbility();
         int getEnergy();
         int getLuck();

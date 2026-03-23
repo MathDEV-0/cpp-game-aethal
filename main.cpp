@@ -9,5 +9,9 @@ int main(int argc,char *agrv[]){
 
     game->changeScreen(menu);
     game->run();
+
+    free(game);
+    free(menu);
+    
     return 0;
 }
