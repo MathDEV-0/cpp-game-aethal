@@ -1,0 +1,13 @@
+#include <iostream>
+#include "screens/game.h"
+#include "screens/mainMenuScreen.h"
+
+//g++ main.cpp screens/game.cpp screens/mainMenuScreen.cpp screens/prologue.cpp -o game
+int main(int argc,char *agrv[]){
+    Game *game = new Game(); 
+    Screen *menu = new MainMenuScreen(game);
+
+    game->changeScreen(menu);
+    game->run();
+    return 0;
+}
