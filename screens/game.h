@@ -1,18 +1,18 @@
 #ifndef GAME_H
 #define GAME_H
 #include "screen.h"
-#include "caracther.h"
+#include "models/character.h"
 
 class Screen;
 class Game {
     private:
         Screen* currentScreen;
-        Caracther* caracther;
+        Character* character;
     public:
         void run();
         void changeScreen(Screen* newScreen);
-        Caracther* getCaracther();
-        void setCaracther(Caracther* caracther);
+        Character* getCharacter();
+        void setCharacter(Character* character);
 };
 
 #endif

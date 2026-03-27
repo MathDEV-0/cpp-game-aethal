@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include "game.h"
 
 void Game::run(){
@@ -7,13 +8,24 @@ void Game::run(){
     }
 }
 void Game::changeScreen(Screen *newScreen){
+     #ifdef _WIN32
+        system("cls");
+    #else
+        system("clear");
+    #endif
+
+    if (this->currentScreen != nullptr) {
+        delete this->currentScreen;
+    }
+
+    
     this->currentScreen = newScreen;
 }
 
-Caracther* Game::getCaracther(){
-    return this->caracther;
+Character* Game::getCharacter(){
+    return this->character;
 }
 
-void Game::setCaracther(Caracther* caracther){
-    this->caracther = caracther;
+void Game::setCharacter(Character* character){
+    this->character = character;
 }

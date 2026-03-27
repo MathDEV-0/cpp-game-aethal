@@ -1,5 +1,5 @@
 #include "inventoryScreen.h"
-#include "inventory.h"
+#include "models/inventory.h"
 #include "mainMenuScreen.h"
 #include <iostream>
 
@@ -9,12 +9,11 @@ InventoryScreen::InventoryScreen(Game *game)
 
 void InventoryScreen::show(){
     std::cout<<"=== Tela de Inventário ==="<<std::endl;
-    Caracther* tmp = game->getCaracther();
-
-    tmp->inventory.addItem(Item("Espada", 1, 10, 5, 15));
+    Character* tmp = game->getCharacter();
     tmp->inventory.printInventory();
 }
 
 void InventoryScreen::handleInput(){
+    std::system("pause");
     game->changeScreen(new MainMenuScreen(game));
 }

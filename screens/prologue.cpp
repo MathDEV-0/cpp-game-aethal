@@ -40,15 +40,11 @@ std::string text =
             std::cout << c;
         }
     }
-
-    std::cout << std::endl;
-    std::cout<< "Digite qualquer coisa para continuar..."<<std::endl;
-    std::cout << std::endl;
+    std::cout<<std::endl;
 }
 
 void PrologueScreen::handleInput(){
-    char option;
-    std::cin>>option;
+    std::system("pause");
 
     game->changeScreen(new CreationScreen(game));
 } 
